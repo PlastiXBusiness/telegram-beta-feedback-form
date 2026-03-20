@@ -6,14 +6,14 @@ Formulario estatico listo para desplegar en GitHub Pages y recoger feedback anon
 
 - Landing/formulario responsive para mostrar como QR en un evento.
 - Envio de respuestas a Google Sheets mediante Google Apps Script.
-- Redireccion automatica a la hoja de calculo despues del envio.
+- Confirmacion en la propia pagina despues del envio.
 
 ## Estructura
 
 - `index.html`: pagina del formulario.
 - `styles.css`: estilos.
 - `app.js`: logica de validacion, envio y redireccion.
-- `config.js`: configuracion del endpoint y la URL de redireccion.
+- `config.js`: configuracion del endpoint.
 - `google-apps-script.gs`: script para pegar en Google Apps Script y guardar respuestas en la hoja.
 
 ## Conexion con Google Sheets

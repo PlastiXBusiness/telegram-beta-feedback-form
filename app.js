@@ -3,9 +3,6 @@
   const form = document.getElementById("feedback-form");
   const submitButton = document.getElementById("submit-button");
   const statusNode = document.getElementById("form-status");
-  const sheetLink = document.getElementById("sheet-link");
-
-  sheetLink.href = config.redirectUrl || "#";
 
   function setStatus(message, type) {
     statusNode.textContent = message || "";
@@ -66,10 +63,6 @@
 
       setStatus(config.successMessage || "Feedback enviado.", "success");
       form.reset();
-
-      window.setTimeout(function () {
-        window.location.href = config.redirectUrl;
-      }, 900);
     } catch (error) {
       setStatus(
         "No se pudo enviar en este momento. Puedes intentarlo de nuevo en unos segundos.",
