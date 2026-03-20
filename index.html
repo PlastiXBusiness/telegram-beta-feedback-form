@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Beta Telegram</title>
+  <meta
+    name="description"
+    content="Formulario anonimo para reportar errores y respuestas incorrectas del chatbot beta de Telegram."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__badge">Beta Feedback</div>
+      <h1>Ayudanos a mejorar el chatbot de Telegram</h1>
+      <p class="hero__copy">
+        Si el bot te ha dado una respuesta incorrecta, rara o incompleta, cuentanoslo aqui.
+        El formulario es anonimo y nos ayuda a pulir el producto para las siguientes versiones.
+      </p>
+      <div class="hero__highlights">
+        <span>Anonimo</span>
+        <span>1 minuto</span>
+        <span>Impacto real</span>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="info-card">
+        <h2>Que nos sirve mas</h2>
+        <ul>
+          <li>La pregunta o situacion que le planteaste al chatbot.</li>
+          <li>La respuesta incorrecta o el comportamiento raro que viste.</li>
+          <li>Que esperabas que respondiera o hiciera en su lugar.</li>
+        </ul>
+        <p class="info-card__note">
+          Evita compartir datos sensibles o privados. Este formulario esta pensado solo para feedback del producto.
+        </p>
+      </section>
+
+      <section class="form-card">
+        <form id="feedback-form" novalidate>
+          <div class="field">
+            <label for="issueTitle">Resume el problema</label>
+            <input
+              id="issueTitle"
+              name="issueTitle"
+              type="text"
+              maxlength="120"
+              placeholder="Ej. El bot invento una funcionalidad que no existe"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="issueType">Tipo de incidencia</label>
+            <select id="issueType" name="issueType" required>
+              <option value="">Selecciona una opcion</option>
+              <option value="respuesta_incorrecta">Respuesta incorrecta</option>
+              <option value="respuesta_incompleta">Respuesta incompleta</option>
+              <option value="alucinacion">Informacion inventada</option>
+              <option value="error_tecnico">Error tecnico</option>
+              <option value="tono_experiencia">Problema de tono o experiencia</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="userPrompt">Que le dijiste al chatbot</label>
+            <textarea
+              id="userPrompt"
+              name="userPrompt"
+              rows="4"
+              placeholder="Pega aqui la pregunta, instruccion o contexto que le enviaste"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="botResponse">Que te respondio o que error viste</label>
+            <textarea
+              id="botResponse"
+              name="botResponse"
+              rows="5"
+              placeholder="Pega aqui la respuesta incorrecta o explica el comportamiento observado"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="expectedBehavior">Que deberia haber respondido o hecho</label>
+            <textarea
+              id="expectedBehavior"
+              name="expectedBehavior"
+              rows="4"
+              placeholder="Describe brevemente la respuesta correcta o el comportamiento esperado"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label id="impactLevel-label" for="impact-low">Impacto percibido</label>
+            <div class="chip-group" id="impact-group" role="radiogroup" aria-labelledby="impactLevel-label">
+              <input id="impact-low" type="radio" name="impactLevel" value="bajo" checked>
+              <label for="impact-low">Bajo</label>
+              <input id="impact-medium" type="radio" name="impactLevel" value="medio">
+              <label for="impact-medium">Medio</label>
+              <input id="impact-high" type="radio" name="impactLevel" value="alto">
+              <label for="impact-high">Alto</label>
+            </div>
+          </div>
+
+          <div class="field checkbox-field">
+            <input id="consent" name="consent" type="checkbox" required>
+            <label for="consent">Confirmo que no estoy compartiendo datos sensibles o privados.</label>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-button" type="submit">Enviar feedback</button>
+            <a id="sheet-link" class="secondary-link" href="#" target="_blank" rel="noreferrer">
+              Ver hoja de respuestas
+            </a>
+          </div>
+
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
